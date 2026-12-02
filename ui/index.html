@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shade"></div>
+
+<div class="stage" id="stage">
+  <header class="head">
+    <div class="stat"><b id="count-pinned">0</b> <i>notes pinned</i></div>
+    <div class="heading">
+      <div class="title">Notice Board</div>
+      <div class="place">Hogsmeade</div>
+    </div>
+    <div class="actions">
+      <button id="add" class="slot crimson" title="Pin a note" aria-label="Pin a note"><span>+</span></button>
+      <button id="close" class="slot" title="Close" aria-label="Close"><span>&times;</span></button>
+    </div>
+  </header>
+  <div class="orule"></div>
+
+  <div class="board" id="board">
+    <div class="wood"></div>
+    <div id="notes" class="notes"></div>
+    <canvas id="dust" class="dust"></canvas>
+    <div class="light"></div>
+    <div id="empty" class="empty hidden">The board is bare. Be the first to pin a note.</div>
+  </div>
+
+  <div class="pager" id="pager">
+    <button id="prev" class="slot small" title="Previous page" aria-label="Previous page"><span>&lsaquo;</span></button>
+    <div class="dots" id="dots"></div>
+    <button id="next" class="slot small" title="Next page" aria-label="Next page"><span>&rsaquo;</span></button>
+  </div>
+  <div class="orule"></div>
+  <div class="hint">Click a note to read it &nbsp;&#9670;&nbsp; One note each &nbsp;&#9670;&nbsp; Notes come down after 72 hours</div>
+</div>
+
+<!-- Reading a note up close -->
+<div id="reader" class="overlay hidden">
+  <div class="big-note" id="big-note">
+    <div class="big-text" id="big-text"></div>
+    <div class="big-foot">
+      <span class="big-left" id="big-left"></span>
+      <span class="big-author" id="big-author"></span>
+    </div>
+  </div>
+  <div class="overlay-buttons">
+    <button id="reader-back" class="btn ghost">Back</button>
+    <button id="reader-remove" class="btn hidden">Take Down</button>
+  </div>
+</div>
+
+<!-- Writing a note -->
+<div id="writer" class="overlay hidden">
+  <div class="panel">
+    <div class="panel-title">Pin a Note</div>
+    <div class="orule"></div>
+    <div class="sheet-paper">
+      <textarea id="text" maxlength="200" placeholder="Write your note..." spellcheck="false"></textarea>
+    </div>
+    <div id="count" class="count">0 / 200</div>
+    <div class="buttons">
+      <button id="cancel" class="btn ghost">Cancel</button>
+      <button id="pin" class="btn">Pin It</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="board.js"></script>
+</body>
+</html>

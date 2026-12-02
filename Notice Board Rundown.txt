@@ -1,0 +1,16 @@
+NOTICE BOARD - QUICK RUNDOWN
+
+A notice board in Hogsmeade where players can leave notes for each other.
+
+- Walk up to the board and press F to open it.
+- Click a note to read it, or press + to pin your own.
+- Each player can have 1 note up at a time.
+- Notes disappear after 72 hours.
+- There's no limit, so the board just gets more pages.
+
+INSTALL
+1. Drop the "noticeboard" folder into "resources".
+2. Type: ensure noticeboard
+3. Stand at the board in game and type: /setboard
+
+Admins can wipe the board with /clearboard.
