@@ -1,0 +1,12 @@
+{
+  "admins": [],
+  "staffKeys": [
+    "admin",
+    "staff"
+  ],
+  "everyoneIsAdmin": false,
+  "noteHours": 72,
+  "maxNoteLength": 200,
+  "readRange": 300,
+  "useGameSigns": false
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="shade"></div>
+
+<div class="manager">
+  <header class="m-head">
+    <span></span>
+    <div class="m-title">
+      <div class="title">Notice Boards</div>
+      <div class="place">Staff</div>
+    </div>
+    <button id="close" class="close-btn" title="Close" aria-label="Close">
+      <svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <div class="orule"></div>
+
+  <div class="choices">
+    <button class="choice" id="new">
+      <span class="c-title">New Board</span>
+      <span class="c-text">Place a notice sign anywhere</span>
+    </button>
+    <button class="choice" id="link">
+      <span class="c-title">Use an Object</span>
+      <span class="c-text">Make something already there a board</span>
+    </button>
+  </div>
+
+  <div class="section">
+    <span class="section-title">Your Boards</span>
+    <span class="section-line"></span>
+    <span class="section-count" id="count">0</span>
+  </div>
+
+  <div id="toast" class="m-toast"></div>
+  <div class="m-list" id="list"></div>
+  <div class="m-empty hidden" id="empty">No boards yet. Pick one of the options above.</div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

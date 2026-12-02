@@ -1,0 +1,201 @@
+=====================================================================
+                 NOTICE BOARD  -  SETUP GUIDE
+              (ArcaneMP plugin for Hogwarts Legacy)
+=====================================================================
+
+WHAT IT IS
+----------
+Notice boards that players can walk up to, read, and pin notes on.
+Staff place the boards wherever they want with an in-game menu.
+
+  - Players walk up to a board, press F, and the board opens.
+  - Click a note to read it. Click + (Pin) to pin your own.
+  - Each player can have 1 note up per board.
+  - Notes take themselves down after 72 hours.
+  - No limit on notes; a board just gets more pages.
+  - Boards and notes are saved and come back after every restart.
+
+
+---------------------------------------------------------------------
+STEP 1 - PUT THE FOLDER IN YOUR SERVER
+---------------------------------------------------------------------
+1. Unzip noticeboard.zip.
+2. Drag the "noticeboard" folder into your server's "resources" folder.
+
+   It should look like this:
+
+       YourServer\
+         ArcaneMPServer.exe
+         resources\
+           noticeboard\        <-- this folder
+             config.json
+             package.json
+             client\
+             server\
+             ui\
+
+   Make sure it is NOT doubled up like resources\noticeboard\noticeboard\
+   If it is, move the inner folder up one level.
+
+
+---------------------------------------------------------------------
+STEP 2 - ADD YOUR STAFF
+---------------------------------------------------------------------
+Only staff can create and manage boards. Pick ONE of these ways:
+
+  OPTION A - Edit config.json (easiest)
+    Open resources\noticeboard\config.json with Notepad and put your
+    staff's in-game names inside "admins", in quotes, with commas:
+
+        "admins": ["YourName", "OtherStaff", "AnotherOne"],
+
+    You can also use Steam ids or Discord ids instead of names.
+    Names are not case-sensitive. Save the file.
+
+  OPTION B - Use the server console
+    While the server is running, type this in the server window:
+
+        noticeboard admin add YourName
+
+    It saves into config.json for you. Other console commands:
+
+        noticeboard admin remove YourName    take someone off
+        noticeboard admins                   list who is staff
+        noticeboard reload                   reload config.json after editing it
+
+  OPTION C - You already have a staff/role plugin
+    If another plugin marks staff with a player state called "staff" or
+    "admin" (for example player.state.set("staff", true)), those players
+    count as staff automatically. Nothing to do. The names it looks for
+    are in "staffKeys" in config.json.
+
+
+---------------------------------------------------------------------
+STEP 3 - START THE SERVER
+---------------------------------------------------------------------
+Start (or restart) the server like normal. That's it. The plugin loads
+by itself every time the server starts.
+
+
+---------------------------------------------------------------------
+STEP 4 - MAKE YOUR FIRST BOARD (in game, as staff)
+---------------------------------------------------------------------
+Type in chat:   /noticeboard
+
+The board manager opens with two choices:
+
+  NEW BOARD  -  places a Hogsmeade notice sign
+    1. Click "New Board". The menu closes and a sign appears in front of you.
+    2. Look where you want it. The sign follows where you look.
+       It stands on the ground facing you, or sits flat on a wall.
+    3. Scroll the mouse wheel to turn it.
+       (If scrolling doesn't turn it, use the Left / Right arrow keys.)
+    4. LEFT CLICK to place it.   RIGHT CLICK to cancel.
+    Your character stands still while placing so clicks don't cast spells.
+
+  USE AN OBJECT  -  turns something already in the world into a board
+    1. Click "Use an Object".
+    2. Look at any sign, door, wall or prop. The bar at the bottom shows
+       what you're looking at.
+    3. LEFT CLICK to make it a board.   RIGHT CLICK to cancel.
+
+After either one, the manager opens again with your new board highlighted.
+
+
+---------------------------------------------------------------------
+MANAGING BOARDS
+---------------------------------------------------------------------
+In /noticeboard, every board is listed with its notes and distance:
+
+  Go to     teleports you to the board
+  Move      move a sign you placed (works like placing a new one)
+  Rename    change its name (shown at the top of the board for players)
+  Remove    deletes the board and its notes (click twice to confirm)
+
+Shortcut: stand next to a board and type  /noticeboard remove
+
+Staff can also take down ANY note on a board: open the board, click the
+note, then "Take Down".
+
+
+---------------------------------------------------------------------
+SETTINGS  (resources\noticeboard\config.json)
+---------------------------------------------------------------------
+  "admins"          Staff names, Steam ids or Discord ids.          []
+  "staffKeys"       Player states from other plugins that count
+                    as staff.                                   ["admin","staff"]
+  "everyoneIsAdmin" true = EVERYONE can manage boards.
+                    Only for testing on your own server!            false
+  "noteHours"       How many hours notes stay up.                   72
+  "maxNoteLength"   Max characters in a note.                       200
+  "readRange"       How close players must be to press F (cm).      300
+  "useGameSigns"    true = every Hogsmeade notice sign in the game
+                    becomes a board by itself.                      false
+
+After editing, restart the server or type  noticeboard reload  in the
+server console.
+
+config.json must stay valid JSON: keep the quotes and commas. If you
+break it, the server console says so and uses the default settings until
+you fix it.
+
+
+---------------------------------------------------------------------
+WHERE THINGS ARE SAVED
+---------------------------------------------------------------------
+  resources\noticeboard\data.json   all boards and notes (made automatically)
+  resources\noticeboard\config.json your settings
+
+Back up data.json if you want to keep your boards when moving servers.
+Deleting data.json wipes every board and note.
+
+When you update the plugin later, replace everything EXCEPT data.json
+and config.json, so you keep your boards and settings.
+
+
+---------------------------------------------------------------------
+TROUBLESHOOTING
+---------------------------------------------------------------------
+"/noticeboard says only staff can manage notice boards"
+    Your name isn't in "admins" yet, or it's spelled differently from
+    your in-game name. Check with:  noticeboard admins  in the console.
+
+No [F] Read prompt at a board
+    Walk right up to it (within 3 m). Then rejoin the server once.
+    If it still doesn't show, restart the server.
+
+Players still see an old version after you update
+    Fully restart the server. If an old server window is still open in
+    the background, close it first. Players get the new version the next
+    time they join.
+
+Scrolling doesn't turn the sign
+    Older ArcaneMP versions can't read the mouse wheel. Use the Left /
+    Right arrow keys instead. Updating ArcaneMP fixes it.
+
+The console says "No admins yet"
+    Add yourself with:  noticeboard admin add YourName
+
+
+---------------------------------------------------------------------
+COMMANDS AT A GLANCE
+---------------------------------------------------------------------
+  In game (staff):
+    /noticeboard              open the board manager
+    /noticeboard remove       remove the board you're standing next to
+
+  In game (everyone):
+    F at a board              read the board
+
+  Server console:
+    noticeboard admin add <name>
+    noticeboard admin remove <name>
+    noticeboard admins
+    noticeboard reload
+
+
+---------------------------------------------------------------------
+CREDITS
+---------------------------------------------------------------------
+Fonts: Marck Script by Denis Masharov (SIL Open Font License),
+       TeX Gyre Pagella by GUST (GUST Font License).
